@@ -1,7 +1,7 @@
 // Static inline-script syntax and duplicate-ID check. Does not claim browser/runtime success.
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const files = ['index.html', 'stairs-preview.html'];
+const files = ['index.html', 'stairs-preview.html', 'chess.html', 'activity.html'];
 let failures = 0;
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
