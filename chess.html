@@ -3494,14 +3494,14 @@ function undoUi(){const limit=currentUndoLimit(),used=currentUndoUsed(),remainin
  $('undoRemaining').textContent='무르기 '+remaining+'회 남음 / '+limit+'회'+(online?' · 상대 승인 필요':' · 한 판 기준');
  $('undo').textContent=undoPending?'무르기 다시 연결':online?'무르기 요청':'무르기';
  const hasMove=online?net.match?.moves.some(x=>x.color===config.color):game.history().length>0;
- $('undo').disabled=undoBusy||thinking||remaining===0||!active||!hasMove||(online?net.busy||!net.connected||!!net.pending||!!net.match?.undoRequest:false);
+ $('undo').disabled=undoBusy||thinking||(remaining===0&&!undoPending)||!active||!hasMove||(online?net.busy||!net.connected||!!net.pending||!!net.match?.undoRequest:false);
  if(undoBusy||undoPending)$('start').disabled=$('mode').disabled=true;
 }
 const controlsBeforeUndo=controls;controls=function(){controlsBeforeUndo();undoUi();};
 const netControlsBeforeUndo=netControls;netControls=function(){netControlsBeforeUndo();undoUi();};
 const netLobbyBeforeUndo=netLobby;netLobby=function(){netLobbyBeforeUndo();const m=net.match;if(!m){const h=document.createElement('h3');h.textContent='접속 중인 상대 '+net.online.filter(x=>x.profileId!==profile?.id).length+'명';$('netLobby').prepend(h);}if(m?.status==='playing'&&m.undoRequest){const r=m.undoRequest,p=document.createElement('p');p.textContent=r.by===config.color?'무르기 승인 대기 중 · 30초 후 자동 취소':'상대가 무르기를 요청했어요. 승인할까요?';$('netLobby').append(p);if(r.by!==config.color)$('netLobby').append(netButton('무르기 승인',()=>netCall('undoAccept',{matchId:m.id,undoId:r.id})),netButton('거절',()=>netCall('undoDecline',{matchId:m.id,undoId:r.id})));}};
 async function limitedUndo(){
- if(undoBusy||!active||thinking||currentUndoUsed()>=currentUndoLimit())return;
+ if(undoBusy||!active||thinking||(!undoPending&&currentUndoUsed()>=currentUndoLimit()))return;
  if(config.mode==='online'){if(!net.match||net.match.undoRequest||net.busy||!net.connected)return;await netCall('undoRequest',{matchId:net.match.id,expectedVersion:net.match.version,undoId:crypto.randomUUID()});return;}
  if(!game.history().length)return;undoBusy=true;controls();
  try{let moves;
