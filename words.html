@@ -71,4 +71,4 @@ if(activity){activity.addEventListener('click',()=>{const candidates=[...documen
  for(const link of nav.querySelectorAll("a")){sync(link);link.addEventListener('click',()=>sync(link),true);}
  document.querySelectorAll('.tabs [data-page="wardrobe"],.topbar nav [data-view="dress"],.local-nav #dress').forEach(b=>b.parentElement.append(b));
 })();
-</script></body></html>
+</script><script data-family-block-out-v1>(()=>{const nav=document.querySelector('.switch-games,.family-switch-links,.family-links,.family')||document.querySelector('.game-switch');if(!nav||nav.querySelector('.block-out-link'))return;const a=document.createElement('a');a.className='block-out-link';a.textContent='🧩 블록 아웃';function sync(){const wallet=new URLSearchParams(location.search).get('wallet')||Array.from(nav.querySelectorAll('a')).map(l=>new URL(l.href,location.href).searchParams.get('wallet')).find(Boolean);const u=new URL('./block-out.html?v=1',location.href);if(wallet)u.searchParams.set('wallet',wallet);a.href=u.href;}sync();a.addEventListener('click',sync);nav.append(a);})();</script></body></html>
